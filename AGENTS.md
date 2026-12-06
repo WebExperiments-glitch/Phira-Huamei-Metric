@@ -90,6 +90,7 @@ MSYS_NO_PATHCONV=1 node tools/smoke-page.mjs http://127.0.0.1:5251
 
 | 任务 | 读 |
 |---|---|
+| **开工前必读：现在到哪了** | **`docs/STATUS.md`**（5 分钟，含已证否清单） |
 | 改站点代码 | `phm-web/docs/HANDOVER.md` |
 | 难度引擎方向 / 被否掉的方案 | `phm-web/docs/ENGINE-DIRECTION.md` |
 | 实现细节（i18n / 样式 / 站点表 / Phira API） | `.workbuddy/memory/DETAILS.md` |
