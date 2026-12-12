@@ -34,7 +34,7 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OFFICIAL = os.path.join(ROOT, 'data', 'official.jsonl')
-COMMUNITY = os.path.join(ROOT, 'data', 'community.jsonl')
+COMMUNITY = os.environ.get('PHM_COMMUNITY') or os.path.join(ROOT, 'data', 'community.jsonl')
 CLONES = os.path.join(ROOT, 'tmp', 'official_clones.jsonl')
 OUT = os.path.join(ROOT, 'tmp', 'official_standard_v2.jsonl')
 
