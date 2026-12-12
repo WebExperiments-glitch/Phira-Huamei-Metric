@@ -23,6 +23,15 @@ import { ARCHIVE } from './versions-archive.js?v=V0.32.0.0';
 
 export const RELEASES = [
   {
+    v: 'V0.32.0.0', date: '2026-12-12',
+    zh: ['<b>参照谱库扩了 14.7%。</b> 能找到的参照谱从 9,509 张增加到 10,902 张 ——'
+      + '这次补的主要是早期上传、以前没被算进参照的谱。你拖进来的谱，更容易碰到'
+      + '长度、密度、键型都接近的参照，对比结果更可靠。'],
+    en: ['<b>The reference pool grew by 14.7%.</b> Reference charts went from 9,509 to 10,902 —'
+      + 'mostly early uploads that previously were not counted. A chart you drop in is now more likely '
+      + 'to find references with similar length, density and note types, so comparisons hold up better.'],
+  },
+  {
     v: 'V0.31.4.1', date: '2026-11-22',
     zh: ['<b>管理台有第一屏了。</b> 登录后先看总览：站点状态、三条探针、版本、活跃 Key 和待处理申请；'
       + '原来的三张表格移到了后面。总览只读，一级密码即可，不动你的二级密码。'],
