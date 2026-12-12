@@ -23,7 +23,7 @@ import sys
 from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OLD = os.path.join(ROOT, 'data', 'community.jsonl')
+OLD = os.environ.get('PHM_OLD') or os.path.join(ROOT, 'data', 'community.jsonl')
 NEW = os.path.join(ROOT, 'tmp', 'expand-features-v2.jsonl')
 OUT = os.path.join(ROOT, 'data', 'community-v2.jsonl')
 
@@ -41,6 +41,27 @@ def load(path):
             rows.append(json.loads(l))
         except json.JSONDecodeError:
             continue
+    # ⚠ 下游（gen-ref.mjs / 官方模型 / 所有分析脚本）要的是 notes_real / notes_all。
+    #   extract_community_features.py 把 tn pop 出来算完类型占比后**没写回行**
+    #   （见该脚本 main 里 `tn = d.pop("tn")`），所以新增行缺这两个字段。
+    #   四类音符数之和恒等于 tn（提取器里有 assert），用它补回。
+    #   不补的后果：新增行在参照集里被整行丢弃（实测 1,419/1,419 全丢）。
+    for r in rows:
+        if r.get('notes_real') not in (None, 0, ''):
+            continue
+        try:
+            s = sum(float(r.get(k) or 0) for k in
+                    ('t_tap', 't_hold', 't_flick', 't_drag'))
+        except (TypeError, ValueError):
+            continue
+        if s <= 0:
+            continue
+        r['notes_real'] = s
+        if r.get('notes_all') in (None, 0, ''):
+            try:
+                r['notes_all'] = s + float(r.get('fake') or 0)
+            except (TypeError, ValueError):
+                r['notes_all'] = s
     return rows
 
 
