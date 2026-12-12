@@ -62,7 +62,7 @@ def main():
         clones[r['id']] = r.get('cls', '')
 
     ch = {}
-    for l in io.open(os.path.join(ROOT, 'data', 'community.jsonl'), encoding='utf-8'):
+    for l in io.open(os.environ.get('PHM_COMMUNITY') or os.path.join(ROOT, 'data', 'community.jsonl'), encoding='utf-8'):
         try:
             d = json.loads(l)
         except json.JSONDecodeError:
