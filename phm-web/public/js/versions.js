@@ -19,17 +19,24 @@
  * ============================================================ */
 
 /* 较早的版本见 versions-archive.js —— 拆开是为了不让这个文件无限增长。 */
-import { ARCHIVE } from './versions-archive.js?v=V0.32.0.0';
+import { ARCHIVE } from './versions-archive.js?v=V0.32.1.0';
 
 export const RELEASES = [
   {
+    v: 'V0.32.1.0', date: '2026-12-13',
+    zh: ['<b>改了两条说明，因为我们的说法过时了。</b>原来说「没有工具能分清『谱师标错』和'
+      + '『官方也会这么标』」——现在不成立了：一位谱师有 8 张以上作品，他的系统性偏移就测得出来。'
+      + '另一条把「差 2~3 级正常」讲清了机制：官谱四档 0.5~18，社区只用 10~16 那段。'],
+    en: ['<b>Two explanations changed because our own wording was out of date.</b> '
+      + '"No tool can separate a charter mislabelling from the official doing the same" no longer holds '
+      + 'once a charter has 8+ charts. The 2–3 level gap now comes with its mechanism: four tiers vs 10–16.'],
+  },
+  {
     v: 'V0.32.0.0', date: '2026-12-12',
-    zh: ['<b>参照谱库扩了 14.7%。</b> 能找到的参照谱从 9,509 张增加到 10,902 张 ——'
-      + '这次补的主要是早期上传、以前没被算进参照的谱。你拖进来的谱，更容易碰到'
-      + '长度、密度、键型都接近的参照，对比结果更可靠。'],
-    en: ['<b>The reference pool grew by 14.7%.</b> Reference charts went from 9,509 to 10,902 —'
-      + 'mostly early uploads that previously were not counted. A chart you drop in is now more likely '
-      + 'to find references with similar length, density and note types, so comparisons hold up better.'],
+    zh: ['<b>参照谱库扩了 14.7%。</b>参照谱从 9,509 张增到 10,902 张，补的主要是早期上传、'
+      + '以前没被算进参照的谱。你拖进来的谱更容易碰到长度、密度、键型都接近的参照。'],
+    en: ['<b>The reference pool grew by 14.7%.</b> 9,509 → 10,902, mostly early uploads that were '
+      + 'previously not counted. Charts you drop in are likelier to find close references.'],
   },
   {
     v: 'V0.31.4.1', date: '2026-11-22',
@@ -867,16 +874,6 @@ export const RELEASES = [
       + 'status page and the public API are all withdrawn. Only the three features that never needed '
       + 'a database remain — chart analysis, rule charting, chart packs. Withdrawn URLs return '
       + '<code>410 Gone</code> with a pointer to what still works.'],
-  },
-
-  {
-    v: 'V0.21.3.1', date: '2026-10-21',
-    zh: ['<b>补上许可证的入口</b>：字体与开源库的许可声明现在真的能从站点上点到了，'
-      + '之前只在仓库里躺着，浏览器拿不到。<b>协作署名补回</b> —— 之前连着几条提交弄丢过，'
-      + '现在由钩子自动补，不会再丢。'],
-    en: ['<b>License notices are now reachable from the site</b>: the font and library '
-      + 'license texts used to sit in the repo only; they now link from the version page. '
-      + '<b>Co-authorship restored</b> — it went missing for a few commits; a hook now adds it automatically.'],
   },
 
 ].concat(ARCHIVE);
