@@ -12,6 +12,14 @@
 export const ARCHIVE = [
 
   {
+    v: 'V0.21.3.1', date: '2026-10-21',
+    zh: ['<b>补上许可证的入口</b>：字体与开源库的许可声明现在真的能从站点上点到了，之前只在仓库里躺着，浏览器拿不到。'
+      + '<b>协作署名补回</b> —— 之前连着几条提交弄丢过，现在由钩子自动补，不会再丢。'],
+    en: ['<b>License notices are now reachable from the site</b>: the font and library license texts used to sit in '
+      + 'the repo only; they now link from the version page. <b>Co-authorship restored</b> — a hook now adds it.'],
+  },
+
+  {
     v: 'V0.21.3.0', date: '2026-10-20',
     zh: ['<b>服务更不容易挂了</b>：以前一次意外错误就能让整站下线（真的发生过三次），现在单个请求出错只影响那一个请求。'
       + '<b>账号绑定 / 注销 / 状态页 30 天视图已全部打通</b>（数据库权限补齐，实测跑通），并且<b>状态页终于进导航了</b>——之前它其实一直存在，只是没人找得到。'],
