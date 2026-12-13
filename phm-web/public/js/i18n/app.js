@@ -131,9 +131,12 @@ export default {
       + '· <b>官谱标度</b>—— 参照集换成 1,037 张 Phigros 官谱，是与官方一致的绝对标度。<br>'
       + '· <b>PS</b> ——本工具自己的负荷标度（0–20），衡量操作与读取负荷，<b>与上面两个都不同标度</b>。',
     'app.foot.d2':
-      '<b>两个标度差得多，说明什么？</b>官谱与社区谱<b>结构分布本来就不同</b>'
-      + '（社区谱定数中位 15.1，官谱 10.6；社区谱的长条占比只有官谱的 1/3、拖键是 5 倍）。'
-      + '所以同一张谱在两个标度上差 2~3 级是正常的——那是<b>两个尺子的差异，不是某个尺子算错了</b>。'
+      '<b>两个标度差得多，说明什么？</b>不是谁算错了，是两个尺子的<b>量程不同</b>：'
+      + '官谱覆盖 EZ 0.5 → AT 18 共四档，社区习惯区间只有 <b>10 → 16</b>（IN 那一段）。'
+      + '在 8,860 张谱上实测：官标低于 10 时社区基本 1:1 跟随（斜率 1.04），'
+      + '官标超过 12 后被压平（斜率 0.21~0.41）。'
+      + '所以<b>模型估计超过 16 的谱，社区定数会系统性偏低约 2~3 级</b>——'
+      + '模型估 ≥17 的谱有 2,417 张，社区实际只承认 374 张。'
       + '只印一个数字才会出问题：「我的 IN 14 被算成 11.6」就是这么来的。',
     'app.foot.d3':
       '<b>PS</b> 由四个负荷组加权合成：'
@@ -141,8 +144,11 @@ export default {
       + '每个维度经饱和函数归一，每一分都能追溯到卡片上的明细。',
     'app.foot.d4':
       '<b>PS 与官方定数无关</b> ——官方定数是人工标注（实测标注噪声约 2.80 级），'
-      + '两者不构成互相验证。<b>本工具不判定「虚标」</b>：在这个噪声水平下，'
-      + '没有任何工具能仅凭结构区分「谱师标错」和「官方也会这么标」。',
+      + '两者不构成互相验证。<b>本工具不判定单张谱「虚标」</b>：'
+      + '单张谱确实无法区分「谱师标错」和「官方也会这么标」。'
+      + '但<b>谱师个人的系统性偏移是可测的</b>——实测谱师效应占总方差的 32%（似然比检验 p 远小于 0.001），'
+      + '作品达到 8 张以上时，用其个人偏移校正后偏差中位降低约 0.26 级（95%CI 0.11~0.42）。'
+      + '作品太少的谱师估不出，本页不会替他猜。',
     'app.foot.d5':
       '<b>参考定数（模型估计）</b>不是近邻投票，是模型对这张谱的预测值。'
       + '卡片上的<b>不确定范围</b>仍取自 9,508 张社区谱里最相近的 20 张——'
@@ -525,11 +531,13 @@ export default {
       + '· <b>PS</b> — this tool\u2019s own load scale (0–20), measuring execution and reading load, '
       + '<b>a different scale from both of the above</b>.',
     'app.foot.d2':
-      '<b>The two scales differ a lot — what does that mean?</b> Official and community charts have '
-      + '<b>genuinely different structural distributions</b> (median constant 15.1 vs 10.6; community charts '
-      + 'devote only a third as much to holds and five times as much to drags). So a 2–3 level gap for the same '
-      + 'chart is normal — that is <b>two different rulers, not one ruler miscalculating</b>. Printing a single '
-      + 'number is what causes trouble: "my IN 14 got scored 11.6" comes from exactly that.',
+      '<b>The two scales differ a lot — what does that mean?</b> Not that one is wrong: the two rulers have '
+      + '<b>different ranges</b>. Official charts span four tiers from EZ 0.5 to AT 18, while the community '
+      + 'habitually uses only <b>10 → 16</b> (the IN band). Measured on 8,860 charts: below official 10 the '
+      + 'community tracks almost 1:1 (slope 1.04); above 12 it flattens out (slope 0.21–0.41). '
+      + 'So for charts the model places <b>above 16, community constants run 2–3 levels low</b> — 2,417 charts '
+      + 'are estimated at 17+, but the community only ever assigns 17+ to 374 of them. '
+      + 'Printing a single number is what causes trouble: "my IN 14 got scored 11.6" comes from exactly that.',
     'app.foot.d3':
       '<b>PS</b> is a weighted blend of four load groups: '
       + '<span class="mono">PS = 20 × (0.40·density + 0.30·structure + 0.15·coordination + 0.15·sustain)</span>. '
@@ -537,9 +545,13 @@ export default {
       + 'breakdown on the card.',
     'app.foot.d4':
       '<b>PS is unrelated to the official constant</b> — the official constant is a human label (measured '
-      + 'labelling noise around 2.80 levels), so the two do not cross-validate. <b>This tool does not rule on '
-      + '"fake labels"</b>: at that noise level no tool can tell "the charter mislabelled" from "the official '
-      + 'would label it this way too" by structure alone.',
+      + 'labelling noise around 2.80 levels), so the two do not cross-validate. '
+      + '<b>This tool does not rule on "fake labels" for any single chart</b>: from one chart alone you truly '
+      + 'cannot tell "the charter mislabelled" from "the official would label it this way too". '
+      + 'But <b>a charter\'s own systematic offset is measurable</b> — charter effects account for 32% of the '
+      + 'total variance (likelihood-ratio p far below 0.001); once a charter has 8 or more charts, correcting '
+      + 'with their personal offset lowers median error by about 0.26 levels (95% CI 0.11–0.42). '
+      + 'Charters with too few charts cannot be estimated, and this page will not guess for them.',
     'app.foot.d5':
       'The <b>reference constant (model estimate)</b> is a prediction, not a neighbour vote. '
       + 'The <b>uncertainty range</b> on the card still comes from the 20 closest charts among 9,508 '
