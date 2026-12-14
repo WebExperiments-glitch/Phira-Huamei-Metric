@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phm-crawler"
+version = "2.0.0"
+description = "Robust, resumable Phira data collector for P.H.M."
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+dependencies = []   # 零第三方依赖
+
+[project.scripts]
+phm-crawler = "phm_crawler.cli:main"
+
+[tool.setuptools]
+packages = ["phm_crawler"]

@@ -1,0 +1,23 @@
+# 编译产物
+*.exe
+*.exe~
+*.dll
+*.so
+*.pyd
+target/
+__pycache__/
+*.pyc
+
+# 运行时数据（数据不开源，只开源爬虫）
+logs/
+checkpoint*.jsonl
+*.jsonl.tmp
+daemon.lock
+
+# 本地配置
+.env
+*.local
+
+# IDE
+.vscode/
+.idea/
