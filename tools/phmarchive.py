@@ -66,9 +66,12 @@ PAGE_SIZE = 30
 SCORE_PAGE_WORKERS = 6
 GOPHER = os.path.join(ROOT, "phm-crawler", "go", "phmfetch", "phmfetch.exe")
 
+# 默认校验证书。实测 api.phira.cn / phira.5wyxi.com 证书链正常，
+# 无需关闭校验；仅当环境证书链异常时显式设 PHM_CRAWLER_VERIFY_SSL=false。
 CTX = ssl.create_default_context()
-CTX.check_hostname = False
-CTX.verify_mode = ssl.CERT_NONE
+if os.environ.get("PHM_CRAWLER_VERIFY_SSL", "true").lower() in ("0", "false", "no"):
+    CTX.check_hostname = False
+    CTX.verify_mode = ssl.CERT_NONE
 
 LOCK = threading.Lock()
 STOP = threading.Event()

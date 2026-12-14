@@ -51,9 +51,11 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(compatible; phm-archive/1.0)")
 PAGE_SIZE = 30
 
+# 默认校验证书（实测 Phira 证书链正常）；仅在显式环境变量下关闭。
 CTX = ssl.create_default_context()
-CTX.check_hostname = False
-CTX.verify_mode = ssl.CERT_NONE
+if os.environ.get("PHM_CRAWLER_VERIFY_SSL", "true").lower() in ("0", "false", "no"):
+    CTX.check_hostname = False
+    CTX.verify_mode = ssl.CERT_NONE
 
 
 def now_iso():
