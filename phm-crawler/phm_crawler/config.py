@@ -59,7 +59,7 @@ class Config:
         "(compatible; phm-crawler/2.0; +research)",
     )
     rotate_ua: bool = True
-    verify_ssl: bool = False           # 本机 schannel 坑；开源用户可设 true
+    verify_ssl: bool = True            # 默认校验证书；关掉需显式环境变量 PHM_CRAWLER_VERIFY_SSL=false
 
     # 代理（可选；Phira 实测不需要，留接口）
     proxy_file: str = ""               # 每行 http://host:port

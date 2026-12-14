@@ -219,10 +219,24 @@ def t_deps():
     deps = cfg.get("project", {}).get("dependencies", [])
     if deps:
         raise Fail("Python 有第三方依赖：" + str(deps))
-    for f in ("LICENSE", "README.md"):
+    for f in ("README.md",):
         if not os.path.exists(os.path.join(ROOT, f)):
             raise Fail("缺 " + f)
-    return "零依赖 + LICENSE + README"
+    # 许可归主仓 GPL-3.0；子目录不应有自己的 LICENSE（曾误放 MIT，与 GPL 冲突）
+    sub = os.path.join(ROOT, "LICENSE")
+    if os.path.exists(sub):
+        raise Fail("子目录不应有独立 LICENSE（主仓 GPL-3.0 已覆盖）")
+    root_license = os.path.join(os.path.dirname(ROOT), "LICENSE")
+    if not os.path.exists(root_license):
+        raise Fail("主仓缺 LICENSE")
+    head = io.open(root_license, encoding="utf-8", errors="replace").read(120)
+    if "GNU GENERAL PUBLIC LICENSE" not in head:
+        raise Fail("主仓 LICENSE 不是 GPL")
+    # 所有文档不得再声称 MIT
+    for p in (os.path.join(ROOT, "README.md"), os.path.join(ROOT, "pyproject.toml")):
+        if "MIT" in io.open(p, encoding="utf-8").read():
+            raise Fail("%s 仍声称 MIT（与 GPL 主仓冲突）" % os.path.basename(p))
+    return "零依赖 + 主仓 GPL-3.0 + README"
 
 
 @check("联网小样本：API 可达 + UA 必需")

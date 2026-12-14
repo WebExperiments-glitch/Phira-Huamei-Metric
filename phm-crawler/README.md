@@ -81,7 +81,7 @@ PHM_CRAWLER_WORKERS=48
 PHM_CRAWLER_OUT_DIR=G:\PHM-DATA
 PHM_CRAWLER_RATE=10          # 0 = 不限速
 PHM_CRAWLER_RETRIES=4
-PHM_CRAWLER_VERIFY_SSL=true  # 默认 false（绕开 Windows schannel 坑）
+PHM_CRAWLER_VERIFY_SSL=false # 默认 true 校验证书；仅证书链异常时显式关闭
 PHM_CRAWLER_PROXY_FILE=proxies.txt
 ```
 
@@ -116,4 +116,4 @@ phm-crawler/
 
 ## 许可
 
-MIT。数据（谱面、成绩）不在此仓库。
+GPL-3.0，与主仓一致（见仓库根目录 `LICENSE`）。数据（谱面、成绩）不在此仓库。
