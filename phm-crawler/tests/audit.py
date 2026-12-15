@@ -195,6 +195,33 @@ def t_checkpoint():
     return "写/读/过滤 OK"
 
 
+@check("失败项按最新记录判定（daemon 空转回归）")
+def t_failed_latest():
+    """checkpoint 是 append-only：fail 后 ok 的 id 不能再算失败。
+
+    2026-12-15 实测：488 个已修复的 id 被永久当失败，daemon 每轮空转 4 次。
+    """
+    arc = os.path.join(os.path.dirname(ROOT), "tools", "phmarchive.py")
+    src = io.open(arc, encoding="utf-8").read()
+    if "last[int(d[\"id\"])] = d" not in src and "last[int(d['id'])] = d" not in src:
+        raise Fail("failed_chart_ids 未按最新记录覆盖 —— 会永久空转")
+    # 真跑一次：用临时 checkpoint 造 fail→ok 两行
+    with tempfile.TemporaryDirectory() as td:
+        os.makedirs(os.path.join(td, "logs"), exist_ok=True)
+        cp = os.path.join(td, "logs", "checkpoint-go.jsonl")
+        with io.open(cp, "w", encoding="utf-8", newline="\n") as f:
+            f.write(json.dumps({"id": "1", "state": "fail", "err": "network"}) + "\n")
+            f.write(json.dumps({"id": "1", "state": "ok"}) + "\n")
+            f.write(json.dumps({"id": "2", "state": "fail", "err": "network"}) + "\n")
+            f.write(json.dumps({"id": "3", "state": "fail", "err": "not_found"}) + "\n")
+        sys.path.insert(0, os.path.dirname(arc))
+        import phmarchive as pa
+        got = pa.failed_chart_ids(type("S", (), {"base": td})())
+        if got != [2]:
+            raise Fail("期望只返回 [2]，实际 %s（fail→ok 未覆盖 / not_found 未排除）" % got)
+    return "fail→ok 覆盖 + not_found 排除"
+
+
 @check("单实例锁（daemon 冲突回归）")
 def t_lock():
     arc = os.path.join(os.path.dirname(ROOT), "tools", "phmarchive.py")

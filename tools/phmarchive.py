@@ -290,9 +290,14 @@ def fetch_charts(state: State, ids: list, workers: int, verbose=True):
 
 
 def failed_chart_ids(state: State, hard_only=False):
-    """从 Go checkpoint 读失败项。not_found 是下架，永久跳过。"""
+    """从 Go checkpoint 读**当前仍失败**的项。not_found 是下架，永久跳过。
+
+    ⚠ checkpoint 是 append-only 日志：同一个 id 可能先 fail(network) 后 ok。
+    必须按「最后一条记录」判定，否则已修复的 id 会被永久当作失败反复空转
+    （2026-12-15 实测：488 个已 ok 的 id 每轮空转 4 次，ok=0 skip=0）。
+    """
     p = os.path.join(state.base, "logs", "checkpoint-go.jsonl")
-    out = set()
+    last = {}
     if not os.path.exists(p):
         return []
     for line in io.open(p, encoding="utf-8"):
@@ -301,14 +306,18 @@ def failed_chart_ids(state: State, hard_only=False):
             continue
         try:
             d = json.loads(line)
-        except json.JSONDecodeError:
+            last[int(d["id"])] = d          # 后写覆盖先写 = 最新状态
+        except (json.JSONDecodeError, KeyError, ValueError):
             continue
+    out = set()
+    for cid, d in last.items():
         err = d.get("err") or ""
-        if d.get("state") == "fail":
-            if hard_only and err != "network":
-                continue
-            if err not in ("not_found", "forbidden"):
-                out.add(int(d["id"]))
+        if d.get("state") != "fail":
+            continue
+        if hard_only and err != "network":
+            continue
+        if err not in ("not_found", "forbidden"):
+            out.add(cid)
     return sorted(out)
 
 
